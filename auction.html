@@ -68,7 +68,7 @@
         </div>
         <div class="turn-banner" id="turnBanner">PLAYER 1 — YOUR TURN</div>
         <div class="action-panel">
-          <div class="bid-control"><small>YOUR NEXT BID</small><strong id="nextBid">$1</strong></div>
+          <div class="bid-control"><small>YOUR NEXT BID</small><div class="stepper"><button type="button" id="bidDown" aria-label="Lower bid">−</button><strong id="nextBid">$1</strong><button type="button" id="bidUp" aria-label="Raise bid">+</button></div></div>
           <button class="bid-button" id="bidButton">PLACE BID <span>↗</span></button>
           <div class="secondary-actions"><button id="passButton">PASS</button></div>
           <p class="action-hint" id="actionHint">Opening bid starts at $1. Every new bid must increase by at least $1.
@@ -85,11 +85,6 @@
         <div class="team-slots" id="teamSlots1"></div>
         <div class="power-line"><span>TEAM POWER</span><b id="power1">0</b></div>
       </article>
-    </section>
-
-    <section class="roster" aria-labelledby="rosterTitle">
-      <div class="roster-head"><h2 id="rosterTitle">CHARACTER <span>ROSTER</span></h2><small id="rosterCount"></small></div>
-      <ul class="roster-grid" id="rosterGrid"></ul>
     </section>
 
     <section class="activity-panel">

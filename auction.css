@@ -971,3 +971,14 @@
      gap: 8px
    }
  }
+
+/* Show the whole picture on the main stage, without cutting off head or feet */
+.character-art .character-portrait {
+  object-fit: contain;
+  object-position: 50% 50%;
+}
+
+.stepper { display: flex; align-items: center; gap: 10px; }
+.stepper strong { min-width: 44px; text-align: center; }
+.stepper button { width: 36px; height: 36px; font-size: 20px; color: #fff; background: #222; border: 1px solid #555; cursor: pointer; }
+.stepper button:disabled { opacity: .3; cursor: default; }

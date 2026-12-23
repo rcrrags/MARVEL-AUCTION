@@ -45,6 +45,7 @@
   let available = [...roster];
   let current = null;
   let currentBid = 0;
+  let bidAmount = 0; // what the active player has chosen with - / +
   let leader = null;
   let active = 0;
   let openingPlayer = 0;
@@ -52,7 +53,6 @@
   let auctionResolved = false;
   let gameFinished = false;
   let toastTimer;
-  const outcomes = new Map(); // character id -> { state, winner, price }
 
   const toast = (message) => {
     $("toast").textContent = message;
@@ -119,55 +119,6 @@
     $("collectionBar").style.width = `${(count / (teamSize * 2)) * 100}%`;
   }
 
-  function renderRoster() {
-    let remaining = 0;
-    roster.forEach((character) => {
-      const card = $("roster-" + character.id);
-      const outcome = outcomes.get(character.id);
-      let state = "available";
-      let label = "AVAILABLE";
-      if (outcome) {
-        state = outcome.state;
-        label =
-          state === "sold"
-            ? `SOLD · ${players[outcome.winner].name.toUpperCase()} · $${outcome.price}`
-            : "SKIPPED";
-      } else if (current && current.id === character.id) {
-        state = "live";
-        label = "ON THE BLOCK";
-      } else {
-        remaining += 1;
-      }
-      card.dataset.state = state;
-      card.dataset.winner = outcome && state === "sold" ? outcome.winner : "";
-      card.querySelector(".roster-status").textContent = label;
-    });
-    $("rosterCount").textContent = `${remaining} STILL TO COME`;
-  }
-
-  function buildRoster() {
-    $("rosterGrid").replaceChildren(
-      ...roster.map((character) => {
-        const card = document.createElement("li");
-        card.className = "roster-card";
-        card.id = "roster-" + character.id;
-        const art = document.createElement("div");
-        art.className = "roster-art";
-        art.append(portrait(character, "roster-portrait"));
-        const name = document.createElement("h3");
-        name.textContent = character.name;
-        const meta = document.createElement("p");
-        meta.textContent = character.universe;
-        const power = document.createElement("b");
-        power.textContent = `POWER ${character.power}`;
-        const status = document.createElement("span");
-        status.className = "roster-status";
-        card.append(art, name, meta, power, status);
-        return card;
-      }),
-    );
-  }
-
   function log(message) {
     const entry = document.createElement("p");
     entry.textContent = message;
@@ -191,7 +142,13 @@
       ? "AUCTION RESOLVED"
       : players[active].name.toUpperCase() + " — YOUR TURN";
     $("turnBanner").classList.toggle("gold", !auctionResolved && active === 1);
-    $("nextBid").textContent = auctionResolved ? "—" : "$" + minimumNextBid();
+    // Never below the last bid + $1, never above the active player's cash.
+    const min = minimumNextBid();
+    const max = players[active].cash;
+    bidAmount = Math.max(min, Math.min(bidAmount, max));
+    $("nextBid").textContent = auctionResolved ? "—" : "$" + bidAmount;
+    $("bidDown").disabled = auctionResolved || bidAmount <= min;
+    $("bidUp").disabled = auctionResolved || bidAmount >= max;
 
     $("bidButton").disabled = auctionResolved || !canPlayerBid(active);
     $("passButton").disabled = auctionResolved;
@@ -199,7 +156,7 @@
       ? "Press NEXT CHARACTER when you are both ready."
       : leader === null
         ? "Bid to take the lead, or pass to drop out of this character."
-        : `Outbid with $${minimumNextBid()}, or pass and ${players[leader].name} wins for $${currentBid}.`;
+        : `Outbid with $${minimumNextBid()} or more, or pass and ${players[leader].name} wins for $${currentBid}.`;
     $("auctionStatus").textContent = auctionResolved
       ? "AUCTION RESOLVED"
       : "CHARACTER REVEALED";
@@ -207,7 +164,6 @@
     $("nextAuction").textContent =
       auctionResolved && shouldFinish() ? "SEE FINAL RESULTS ↗" : "NEXT CHARACTER ↗";
     renderPlayers();
-    renderRoster();
   }
 
   // Restart a CSS animation on an element that is already on screen.
@@ -237,7 +193,6 @@
 
   function skipCharacter() {
     auctionResolved = true;
-    outcomes.set(current.id, { state: "skipped" });
     log(`${current.name} was skipped.`);
     renderAuction();
     openResult(
@@ -258,7 +213,6 @@
     const winner = players[leader];
     winner.cash -= price;
     winner.team.push({ ...current, price });
-    outcomes.set(current.id, { state: "sold", winner: leader, price });
     log(`${winner.name} won ${current.name} for $${price}.`);
     sound.play("win", 0.15);
     renderAuction();
@@ -326,6 +280,7 @@
     current = available.splice(randomIndex, 1)[0];
     auctionNo += 1;
     currentBid = 0;
+    bidAmount = 0;
     leader = null;
     auctionResolved = false;
     players.forEach((player) => {
@@ -350,7 +305,6 @@
       player.passed = false;
     });
     available = [...roster];
-    outcomes.clear();
     current = null;
     leader = null;
     openingPlayer = 0;
@@ -376,13 +330,15 @@
       return;
     }
     active = next;
+    bidAmount = 0;
     sound.play("turn", 0.3);
     renderAuction();
   }
 
   function placeBid() {
     if (auctionResolved || !canPlayerBid(active)) return;
-    currentBid = minimumNextBid();
+    currentBid = Math.max(minimumNextBid(), Math.min(bidAmount, players[active].cash));
+    bidAmount = 0;
     leader = active;
     log(`${players[active].name} bid $${currentBid} on ${current.name}.`);
     sound.play("bid");
@@ -410,6 +366,13 @@
       if (event.detail <= 1) handler();
     });
 
+  // Plain listeners, so quick repeated taps on - / + all count.
+  const changeBid = (step) => {
+    bidAmount += step;
+    renderAuction();
+  };
+  $("bidDown").addEventListener("click", () => changeBid(-1));
+  $("bidUp").addEventListener("click", () => changeBid(1));
   onClick("bidButton", placeBid);
   onClick("passButton", passCurrent);
   onClick("nextAuction", advance);
@@ -426,7 +389,6 @@
   });
   sound.bindToggle($("soundToggle"), toast);
 
-  buildRoster();
   renderPlayers();
   revealCharacter();
 })();
