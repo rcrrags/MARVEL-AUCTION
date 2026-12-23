@@ -1,21 +1,110 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Marvel Auction</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101114" />
+  <title>Marvel Auction — Game Lobby</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
 </head>
-
 <body>
+  <div class="ambient ambient-red"></div>
+  <div class="ambient ambient-gold"></div>
 
-    <h1>MARVEL AUCTION</h1>
-    <p>Build your ultimate superhero team.</p>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Marvel Auction home">
+      <span class="brand-mark">M<span>A</span></span>
+      <span class="brand-name">MARVEL <b>AUCTION</b></span>
+    </a>
+    <div class="topbar-right">
+      <span class="local-badge"><i></i> LOCAL MULTIPLAYER</span>
+      <button class="icon-button" id="soundToggle" aria-label="Toggle sound" title="Sound toggle">♫</button>
+    </div>
+  </header>
 
-    <button>Start Game</button>
+  <main class="page-shell">
+    <div class="eyebrow"><span class="eyebrow-line"></span> PRE-GAME SETUP <span class="eyebrow-line"></span></div>
+    <section class="intro">
+      <p class="step-label">01 / PLAYER CONFIGURATION</p>
+      <h1>BUILD YOUR<br><span>BATTLE LINEUP.</span></h1>
+      <p class="intro-copy">Two players. One screen. A universe of heroes.<br>Set your names, get ready, and enter the auction.</p>
+    </section>
 
-    <script src="script.js"></script>
+    <section class="setup-meta" aria-label="Game settings">
+      <div class="meta-item"><span class="meta-icon">◈</span><div><small>PLAYERS</small><strong>02</strong></div></div>
+      <div class="meta-item"><span class="meta-icon">$</span><div><small>STARTING BUDGET</small><strong>$20 <em>/ player</em></strong></div></div>
+      <div class="meta-item"><span class="meta-icon">▦</span><div><small>TEAM TARGET</small><strong>06 <em>characters</em></strong></div></div>
+      <div class="meta-item"><span class="meta-icon">⌁</span><div><small>GAME MODE</small><strong>PASS & PLAY</strong></div></div>
+    </section>
+
+    <section class="players-grid">
+      <article class="player-card player-one" id="playerOneCard">
+        <div class="card-topline"><span class="player-number">PLAYER 01</span><span class="status-pill" id="p1Status">NOT READY</span></div>
+        <div class="player-avatar avatar-red"><span>01</span><i>✦</i></div>
+        <label for="playerOne">YOUR CALLSIGN</label>
+        <input id="playerOne" class="player-input" type="text" maxlength="18" placeholder="Enter player 1 name" autocomplete="off" />
+        <div class="card-divider"></div>
+        <div class="player-stats">
+          <div><small>AVAILABLE CASH</small><strong>$20</strong></div>
+          <div><small>TEAM SLOTS</small><strong>0 <span>/ 6</span></strong></div>
+        </div>
+        <button class="ready-button" id="p1Ready" type="button"><span class="ready-symbol">✓</span> MARK AS READY</button>
+      </article>
+
+      <div class="versus"><span>VS</span><i></i></div>
+
+      <article class="player-card player-two" id="playerTwoCard">
+        <div class="card-topline"><span class="player-number">PLAYER 02</span><span class="status-pill" id="p2Status">NOT READY</span></div>
+        <div class="player-avatar avatar-gold"><span>02</span><i>✦</i></div>
+        <label for="playerTwo">YOUR CALLSIGN</label>
+        <input id="playerTwo" class="player-input" type="text" maxlength="18" placeholder="Enter player 2 name" autocomplete="off" />
+        <div class="card-divider"></div>
+        <div class="player-stats">
+          <div><small>AVAILABLE CASH</small><strong>$20</strong></div>
+          <div><small>TEAM SLOTS</small><strong>0 <span>/ 6</span></strong></div>
+        </div>
+        <button class="ready-button" id="p2Ready" type="button"><span class="ready-symbol">✓</span> MARK AS READY</button>
+      </article>
+    </section>
+
+    <section class="lobby-footer">
+      <div class="readiness">
+        <div class="readiness-copy"><span class="pulse-dot"></span><span id="readyText">WAITING FOR PLAYERS</span></div>
+        <div class="readiness-track"><span id="readinessBar"></span></div>
+        <small id="readyCount">0 OF 2 PLAYERS READY</small>
+      </div>
+      <div class="launch-area">
+        <button class="launch-button" id="startGame" type="button" disabled>
+          <span>ENTER THE AUCTION</span><b>↗</b>
+        </button>
+        <p id="launchHint">Both players must be ready to continue.</p>
+      </div>
+    </section>
+
+    <section class="rules-strip">
+      <div class="rules-heading"><span>QUICK RULES</span><i>ⓘ</i></div>
+      <div class="rule"><b>01</b><span>Take turns bidding</span></div>
+      <div class="rule"><b>02</b><span>Minimum bid $1</span></div>
+      <div class="rule"><b>03</b><span>Collect 6 characters</span></div>
+      <div class="rule"><b>04</b><span>Highest team power wins</span></div>
+    </section>
+    <footer class="footer"><span>MARVEL AUCTION <i>•</i> BUILD YOUR LEGACY</span><span>MA / 001</span></footer>
+  </main>
+
+  <div class="modal-backdrop" id="confirmModal" aria-hidden="true">
+    <div class="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <span class="modal-kicker">LOBBY CONFIRMED</span>
+      <h2 id="modalTitle">ALL PLAYERS<br><span>ARE READY.</span></h2>
+      <p id="modalPlayers"></p>
+      <div class="modal-summary"><span>STARTING BUDGET <b>$20 EACH</b></span><span>TEAM TARGET <b>6 CHARACTERS</b></span></div>
+      <button class="launch-button modal-continue" id="confirmStart" type="button"><span>START GAME</span><b>↗</b></button>
+      <button class="text-button" id="backToLobby" type="button">BACK TO LOBBY</button>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
 </body>
-
 </html>
