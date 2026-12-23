@@ -15,27 +15,88 @@ window.MarvelData = (() => {
      Each name must be different. Save, then refresh the game.
      ===================================================================== */
   const LIST = [
-    { name: "HULK", power: 96, universe: "AVENGERS · EARTH-616", img: "hulk.jpg" },
+    {
+      name: "HULK",
+      power: 96,
+      universe: "AVENGERS · EARTH-616",
+      img: "hulk.jpg",
+    },
     { name: "THOR", power: 95, universe: "ASGARD · AVENGERS", img: "thor.jpg" },
-    { name: "IRON MAN", power: 88, universe: "AVENGERS · EARTH-616", img: "iron-man.jpg" },
-    { name: "BLACK PANTHER", power: 86, universe: "WAKANDA · AVENGERS", img: "black-panther.jpg" },
-    { name: "SPIDER-MAN", power: 85, universe: "NEW YORK · EARTH-616", img: "spider-man.jpg" },
-    { name: "CAPTAIN AMERICA", power: 82, universe: "AVENGERS · EARTH-616", img: "captain-america.jpg" },
-    { name: "DOCTOR STRANGE", power: 91, universe: "MYSTIC ARTS", img: "doctor-strange.jpg" },
-    { name: "SCARLET WITCH", power: 93, universe: "AVENGERS · MYSTIC", img: "scarlet-witch.jpg" },
-    { name: "BLACK WIDOW", power: 78, universe: "AVENGERS · EARTH-616", img: "black-widow.jpg" },
-    { name: "HAWKEYE", power: 74, universe: "AVENGERS · EARTH-616", img: "hawkeye.jpg" },
-    { name: "ANT-MAN", power: 72, universe: "AVENGERS · EARTH-616", img: "ant-man.jpg" },
-    { name: "VISION", power: 89, universe: "AVENGERS · SYNTHETIC", img: "vision.jpg" },
+    {
+      name: "IRON MAN",
+      power: 88,
+      universe: "AVENGERS · EARTH-616",
+      img: "iron-man.jpg",
+    },
+    {
+      name: "BLACK PANTHER",
+      power: 86,
+      universe: "WAKANDA · AVENGERS",
+      img: "black-panther.jpg",
+    },
+    {
+      name: "SPIDER-MAN",
+      power: 85,
+      universe: "NEW YORK · EARTH-616",
+      img: "spider-man.jpg",
+    },
+    {
+      name: "CAPTAIN AMERICA",
+      power: 82,
+      universe: "AVENGERS · EARTH-616",
+      img: "captain-america.jpg",
+    },
+    {
+      name: "DOCTOR STRANGE",
+      power: 91,
+      universe: "MYSTIC ARTS",
+      img: "doctor-strange.jpg",
+    },
+    {
+      name: "SCARLET WITCH",
+      power: 93,
+      universe: "AVENGERS · MYSTIC",
+      img: "scarlet-witch.jpg",
+    },
+    {
+      name: "BLACK WIDOW",
+      power: 78,
+      universe: "AVENGERS · EARTH-616",
+      img: "black-widow.jpg",
+    },
+    {
+      name: "HAWKEYE",
+      power: 74,
+      universe: "AVENGERS · EARTH-616",
+      img: "hawkeye.jpg",
+    },
+    {
+      name: "ANT-MAN",
+      power: 72,
+      universe: "AVENGERS · EARTH-616",
+      img: "ant-man.jpg",
+    },
+    {
+      name: "VISION",
+      power: 89,
+      universe: "AVENGERS · SYNTHETIC",
+      img: "vision.jpg",
+    },
   ];
 
   /* ----- No need to edit below this line ----- */
   const toId = (name) =>
-    name.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
+    name
+      .trim()
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}]+/gu, "-")
+      .replace(/^-|-$/g, "");
 
   const toImage = (img) => {
     if (!img) return FALLBACK_IMAGE;
-    return /^(https?:|data:|images\/)/i.test(img) ? img : `images/characters/${img}`;
+    return /^(https?:|data:|images\/)/i.test(img)
+      ? img
+      : `images/characters/${img}`;
   };
 
   const characters = [];
@@ -44,7 +105,10 @@ window.MarvelData = (() => {
     const power = Number(entry.power);
     const id = toId(name);
     if (!id || !Number.isFinite(power) || characters.some((c) => c.id === id)) {
-      console.warn(`Character #${index + 1} left out: check its name (no repeats) and power.`, entry);
+      console.warn(
+        `Character #${index + 1} left out: check its name (no repeats) and power.`,
+        entry,
+      );
       return;
     }
     characters.push({

@@ -1,15 +1,71 @@
 /* Home page colours: red, black and white. Change them here. */
-:root { --red: #ed1d24; --red-bright: #ff3b41; --gold: #ffffff; --bg: #151515; --panel: #202020; --ink: #000; }
-body { background: #151515; }
-.ambient { display: none; }
-.topbar { background: #000; border-bottom: 3px solid var(--red); }
-.intro h1 span { color: var(--red); }
-.intro .step-label { display: inline-block; padding: 4px 12px; color: #fff; background: var(--red); }
-.intro-copy { color: #ddd; }
-.setup-meta, .player-card, .rules-strip { background: var(--panel); border: 1px solid #393939; }
-.player-one { border-top: 6px solid var(--red); }
-.player-two { border-top: 6px solid #fff; }
-.avatar-gold { color: #000; background: #fff; }
-.versus span { color: #fff; background: var(--red); }
-.launch-button:not(:disabled) { color: #fff; background: var(--red); }
-.launch-button:not(:disabled):hover { background: #b9141a; }
+:root {
+    --red: #ed1d24;
+    --red-bright: #ff3b41;
+    --gold: #ffffff;
+    --bg: #151515;
+    --panel: #202020;
+    --ink: #000;
+}
+
+body {
+    background: #151515;
+}
+
+.ambient {
+    display: none;
+}
+
+.topbar {
+    background: #000;
+    border-bottom: 3px solid var(--red);
+}
+
+.intro h1 span {
+    color: var(--red);
+}
+
+.intro .step-label {
+    display: inline-block;
+    padding: 4px 12px;
+    color: #fff;
+    background: var(--red);
+}
+
+.intro-copy {
+    color: #ddd;
+}
+
+.setup-meta,
+.player-card,
+.rules-strip {
+    background: var(--panel);
+    border: 1px solid #393939;
+}
+
+.player-one {
+    border-top: 6px solid var(--red);
+}
+
+.player-two {
+    border-top: 6px solid #fff;
+}
+
+.avatar-gold {
+    color: #000;
+    background: #fff;
+}
+
+.versus span {
+    color: #fff;
+    background: var(--red);
+}
+
+.launch-button:not(:disabled) {
+    color: #fff;
+    background: var(--red);
+}
+
+.launch-button:not(:disabled):hover {
+    background: #b9141a;
+}

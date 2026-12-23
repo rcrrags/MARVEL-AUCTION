@@ -162,7 +162,9 @@
       : "CHARACTER REVEALED";
     $("nextAuction").disabled = !auctionResolved || gameFinished;
     $("nextAuction").textContent =
-      auctionResolved && shouldFinish() ? "SEE FINAL RESULTS ↗" : "NEXT CHARACTER ↗";
+      auctionResolved && shouldFinish()
+        ? "SEE FINAL RESULTS ↗"
+        : "NEXT CHARACTER ↗";
     renderPlayers();
   }
 
@@ -337,7 +339,10 @@
 
   function placeBid() {
     if (auctionResolved || !canPlayerBid(active)) return;
-    currentBid = Math.max(minimumNextBid(), Math.min(bidAmount, players[active].cash));
+    currentBid = Math.max(
+      minimumNextBid(),
+      Math.min(bidAmount, players[active].cash),
+    );
     bidAmount = 0;
     leader = active;
     log(`${players[active].name} bid $${currentBid} on ${current.name}.`);

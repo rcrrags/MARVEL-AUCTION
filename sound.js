@@ -5,13 +5,54 @@ window.GameSound = (() => {
   const KEY = "marvelAuctionMuted";
   // Each note is [frequency in Hz, start in seconds, length in seconds].
   const effects = {
-    start: { type: "sawtooth", notes: [[196, 0, 0.12], [294, 0.1, 0.12], [392, 0.2, 0.3]] },
-    reveal: { type: "triangle", notes: [[330, 0, 0.1], [494, 0.08, 0.1], [659, 0.16, 0.25]] },
+    start: {
+      type: "sawtooth",
+      notes: [
+        [196, 0, 0.12],
+        [294, 0.1, 0.12],
+        [392, 0.2, 0.3],
+      ],
+    },
+    reveal: {
+      type: "triangle",
+      notes: [
+        [330, 0, 0.1],
+        [494, 0.08, 0.1],
+        [659, 0.16, 0.25],
+      ],
+    },
     turn: { type: "sine", notes: [[520, 0, 0.09]] },
-    bid: { type: "square", notes: [[660, 0, 0.06], [880, 0.06, 0.09]] },
-    pass: { type: "sine", notes: [[300, 0, 0.1], [200, 0.09, 0.15]] },
-    win: { type: "triangle", notes: [[523, 0, 0.12], [659, 0.11, 0.12], [784, 0.22, 0.35]] },
-    complete: { type: "triangle", notes: [[392, 0, 0.15], [523, 0.15, 0.15], [659, 0.3, 0.15], [1047, 0.45, 0.6]] },
+    bid: {
+      type: "square",
+      notes: [
+        [660, 0, 0.06],
+        [880, 0.06, 0.09],
+      ],
+    },
+    pass: {
+      type: "sine",
+      notes: [
+        [300, 0, 0.1],
+        [200, 0.09, 0.15],
+      ],
+    },
+    win: {
+      type: "triangle",
+      notes: [
+        [523, 0, 0.12],
+        [659, 0.11, 0.12],
+        [784, 0.22, 0.35],
+      ],
+    },
+    complete: {
+      type: "triangle",
+      notes: [
+        [392, 0, 0.15],
+        [523, 0.15, 0.15],
+        [659, 0.3, 0.15],
+        [1047, 0.45, 0.6],
+      ],
+    },
   };
 
   let context = null;
@@ -66,7 +107,8 @@ window.GameSound = (() => {
       }
       paint();
       play("turn");
-      if (notify) notify(muted ? "Sound effects disabled." : "Sound effects enabled.");
+      if (notify)
+        notify(muted ? "Sound effects disabled." : "Sound effects enabled.");
     });
     paint();
   }
