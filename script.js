@@ -3,8 +3,20 @@
 
   const $ = (selector) => document.querySelector(selector);
   const players = [
-    { input: $("#playerOne"), readyBtn: $("#p1Ready"), card: $("#playerOneCard"), status: $("#p1Status"), ready: false },
-    { input: $("#playerTwo"), readyBtn: $("#p2Ready"), card: $("#playerTwoCard"), status: $("#p2Status"), ready: false }
+    {
+      input: $("#playerOne"),
+      readyBtn: $("#p1Ready"),
+      card: $("#playerOneCard"),
+      status: $("#p1Status"),
+      ready: false,
+    },
+    {
+      input: $("#playerTwo"),
+      readyBtn: $("#p2Ready"),
+      card: $("#playerTwoCard"),
+      status: $("#p2Status"),
+      ready: false,
+    },
   ];
 
   const startButton = $("#startGame");
@@ -27,12 +39,19 @@
 
   function updateLobby() {
     const ready = players.filter((player) => player.ready).length;
-    const bothNamed = players.every((player) => player.input.value.trim().length > 0);
+    const bothNamed = players.every(
+      (player) => player.input.value.trim().length > 0,
+    );
     const canStart = ready === 2 && bothNamed;
 
     readyCount.textContent = `${ready} OF 2 PLAYERS READY`;
     readinessBar.style.width = `${ready * 50}%`;
-    readyText.textContent = ready === 2 ? "LOBBY READY TO LAUNCH" : ready === 1 ? "ONE PLAYER READY" : "WAITING FOR PLAYERS";
+    readyText.textContent =
+      ready === 2
+        ? "LOBBY READY TO LAUNCH"
+        : ready === 1
+          ? "ONE PLAYER READY"
+          : "WAITING FOR PLAYERS";
     startButton.disabled = !canStart;
     launchHint.textContent = canStart
       ? "Both players are ready. Let the auction begin."
@@ -76,7 +95,8 @@
       showToast("Both players must enter their names and be ready.");
       return;
     }
-    $("#modalPlayers").textContent = `${players[0].input.value.trim()} vs ${players[1].input.value.trim()}. The first character is waiting to be revealed.`;
+    $("#modalPlayers").textContent =
+      `${players[0].input.value.trim()} vs ${players[1].input.value.trim()}. The first character is waiting to be revealed.`;
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
   });
@@ -106,29 +126,33 @@
       startingBudget: 20,
       teamSize: 6,
       mode: "same-device",
-      createdAt: Date.now()
+      createdAt: Date.now(),
     };
 
     try {
       localStorage.setItem("marvelAuctionSetup", JSON.stringify(gameSetup));
       confirmStart.disabled = true;
       confirmStart.querySelector("span").textContent = "LOADING AUCTION...";
-      window.location.assign("auction.html");
+      window.GameSound.play("start");
+      // A short pause lets the start sound finish before the page changes.
+      window.setTimeout(() => window.location.assign("auction.html"), 550);
     } catch (error) {
       confirmStart.disabled = false;
       confirmStart.querySelector("span").textContent = "START GAME";
-      showToast("Could not save the game setup. Please enable browser storage and try again.");
+      showToast(
+        "Could not save the game setup. Please enable browser storage and try again.",
+      );
       console.error("Unable to save Marvel Auction setup:", error);
     }
   });
 
-  $("#soundToggle").addEventListener("click", (event) => {
-    const button = event.currentTarget;
-    const muted = button.dataset.muted !== "true";
-    button.dataset.muted = String(muted);
-    button.style.color = muted ? "var(--red-bright)" : "var(--muted)";
-    button.title = muted ? "Sound off" : "Sound on";
-    showToast(muted ? "Sound effects disabled." : "Sound effects enabled.");
+  window.GameSound.bindToggle($("#soundToggle"), showToast);
+
+  // Coming back with the browser's Back button can restore the "loading" state.
+  window.addEventListener("pageshow", () => {
+    confirmStart.disabled = false;
+    confirmStart.querySelector("span").textContent = "START GAME";
+    closeModal();
   });
 
   updateLobby();

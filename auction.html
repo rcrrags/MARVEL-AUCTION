@@ -1,32 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#101114" />
+  <meta name="theme-color" content="#101010" />
   <title>Marvel Auction — Auction Arena</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="auction.css" />
 </head>
+
 <body>
-  <div class="ambient ambient-red"></div><div class="ambient ambient-gold"></div>
+  <div class="ambient ambient-red"></div>
+  <div class="ambient ambient-gold"></div>
   <header class="topbar">
-    <a class="brand" href="index.html"><span class="brand-mark">M<span>A</span></span><span class="brand-name">MARVEL <b>AUCTION</b></span></a>
-    <div class="topbar-right"><span class="local-badge"><i></i> LOCAL MULTIPLAYER</span><span class="round-label" id="roundLabel">AUCTION 01</span></div>
+    <a class="brand" href="index.html"><span class="brand-mark">M<span>A</span></span><span class="brand-name">MARVEL
+        <b>AUCTION</b></span></a>
+    <div class="topbar-right"><span class="local-badge"><i></i> LOCAL MULTIPLAYER</span><span class="round-label"
+        id="roundLabel">AUCTION 01</span><button class="icon-button" id="soundToggle" type="button" aria-label="Toggle sound">♫</button></div>
   </header>
 
   <main class="arena-shell">
     <div class="arena-heading">
-      <div><p class="step-label">02 / LIVE AUCTION</p><h1>THE <span>AUCTION</span> ARENA</h1><p class="arena-sub">Take your turn. Make your move. Build your legacy.</p></div>
-      <div class="progress-box"><small>TEAM COLLECTION</small><strong id="collectionProgress">0 / 12</strong><div class="progress-track"><span id="collectionBar"></span></div></div>
+      <div>
+        <p class="step-label">02 / LIVE AUCTION</p>
+        <h1>THE <span>AUCTION</span> ARENA</h1>
+        <p class="arena-sub">Take your turn. Make your move. Build your legacy.</p>
+      </div>
+      <div class="progress-box"><small>TEAM COLLECTION</small><strong id="collectionProgress">0 / 12</strong>
+        <div class="progress-track"><span id="collectionBar"></span></div>
+      </div>
     </div>
 
     <section class="player-rails">
       <article class="arena-player" id="playerPanel0">
-        <div class="arena-player-head"><span class="player-tag">PLAYER 01</span><span class="turn-chip" id="turnChip0">WAITING</span></div>
+        <div class="arena-player-head"><span class="player-tag">PLAYER 01</span><span class="turn-chip"
+            id="turnChip0">WAITING</span></div>
         <h2 id="playerName0">Player 1</h2>
         <div class="cash-line"><small>REMAINING BUDGET</small><strong id="cash0">$20</strong></div>
         <div class="team-line"><span>TEAM</span><b id="teamCount0">0 / 6</b></div>
@@ -35,24 +49,36 @@
       </article>
 
       <section class="character-stage">
-        <div class="stage-top"><span class="live-dot"></span><span id="auctionStatus">CHARACTER REVEALED</span><span class="auction-number" id="auctionNumber">#001</span></div>
+        <div class="stage-top"><span class="live-dot"></span><span id="auctionStatus">CHARACTER REVEALED</span><span
+            class="auction-number" id="auctionNumber">#001</span></div>
         <div class="character-art" id="characterArt">
-          <div class="art-glow"></div><div class="art-monogram" id="characterMonogram">H</div>
+          <img class="character-portrait" id="characterPortrait" src="images/fallback.svg" alt="">
           <div class="art-caption">MARVEL CHARACTER</div>
         </div>
-        <div class="character-info"><div><p class="character-kicker" id="characterUniverse">MARVEL UNIVERSE</p><h2 id="characterName">HULK</h2></div><div class="power-rating"><small>POWER</small><strong id="characterPower">96</strong></div></div>
-        <div class="bid-display"><div><small>CURRENT BID</small><strong id="currentBid">$0</strong></div><div class="leader-display"><small>HIGHEST BIDDER</small><b id="highestBidder">NO BIDS YET</b></div></div>
+        <div class="character-info">
+          <div>
+            <p class="character-kicker" id="characterUniverse">MARVEL UNIVERSE</p>
+            <h2 id="characterName">HULK</h2>
+          </div>
+          <div class="power-rating"><small>POWER</small><strong id="characterPower">96</strong></div>
+        </div>
+        <div class="bid-display">
+          <div><small>CURRENT BID</small><strong id="currentBid">$0</strong></div>
+          <div class="leader-display"><small>HIGHEST BIDDER</small><b id="highestBidder">NO BIDS YET</b></div>
+        </div>
         <div class="turn-banner" id="turnBanner">PLAYER 1 — YOUR TURN</div>
         <div class="action-panel">
-          <div class="bid-control"><button id="decreaseBid" class="stepper" aria-label="Decrease bid">−</button><div><small>YOUR NEXT BID</small><strong id="nextBid">$1</strong></div><button id="increaseBid" class="stepper" aria-label="Increase bid">+</button></div>
+          <div class="bid-control"><small>YOUR NEXT BID</small><strong id="nextBid">$1</strong></div>
           <button class="bid-button" id="bidButton">PLACE BID <span>↗</span></button>
-          <div class="secondary-actions"><button id="passButton">PASS</button><button id="letTakeButton">LET OPPONENT TAKE</button></div>
-          <p class="action-hint" id="actionHint">Opening bid starts at $1. Every new bid must increase by at least $1.</p>
+          <div class="secondary-actions"><button id="passButton">PASS</button></div>
+          <p class="action-hint" id="actionHint">Opening bid starts at $1. Every new bid must increase by at least $1.
+          </p>
         </div>
       </section>
 
       <article class="arena-player player-gold" id="playerPanel1">
-        <div class="arena-player-head"><span class="player-tag">PLAYER 02</span><span class="turn-chip" id="turnChip1">WAITING</span></div>
+        <div class="arena-player-head"><span class="player-tag">PLAYER 02</span><span class="turn-chip"
+            id="turnChip1">WAITING</span></div>
         <h2 id="playerName1">Player 2</h2>
         <div class="cash-line"><small>REMAINING BUDGET</small><strong id="cash1">$20</strong></div>
         <div class="team-line"><span>TEAM</span><b id="teamCount1">0 / 6</b></div>
@@ -61,13 +87,42 @@
       </article>
     </section>
 
-    <section class="activity-panel"><div class="activity-title"><span>AUCTION LOG</span><small>RECENT ACTIVITY</small></div><div id="activityLog" class="activity-log"><p>Game started. The first character is up for auction.</p></div></section>
-    <div class="arena-bottom"><button class="exit-button" id="exitGame">← EXIT TO LOBBY</button><span>NO TIMER · TAKE YOUR TIME TO DECIDE</span><button class="next-button" id="nextAuction" disabled>NEXT CHARACTER ↗</button></div>
+    <section class="roster" aria-labelledby="rosterTitle">
+      <div class="roster-head"><h2 id="rosterTitle">CHARACTER <span>ROSTER</span></h2><small id="rosterCount"></small></div>
+      <ul class="roster-grid" id="rosterGrid"></ul>
+    </section>
+
+    <section class="activity-panel">
+      <div class="activity-title"><span>AUCTION LOG</span><small>RECENT ACTIVITY</small></div>
+      <div id="activityLog" class="activity-log">
+        <p>Game started. The first character is up for auction.</p>
+      </div>
+    </section>
+    <div class="arena-bottom"><button class="exit-button" id="exitGame">← EXIT TO LOBBY</button><span>NO TIMER · TAKE
+        YOUR TIME TO DECIDE</span><button class="next-button" id="nextAuction" disabled>NEXT CHARACTER ↗</button></div>
   </main>
 
-  <div class="overlay" id="resultOverlay"><div class="handoff-card result-card"><small id="resultKicker">AUCTION COMPLETE</small><div class="result-icon">✦</div><h2 id="resultTitle">HULK ACQUIRED</h2><p id="resultText"></p><button id="resultContinue">DRAW NEXT CHARACTER</button></div></div>
-  <div class="overlay" id="gameOverOverlay"><div class="handoff-card result-card"><small>FINAL RESULTS</small><div class="result-icon">🏆</div><h2 id="winnerTitle">VICTORY</h2><p id="winnerText"></p><div class="final-scores" id="finalScores"></div><button id="playAgain">PLAY AGAIN</button><a class="back-link" href="index.html">RETURN TO LOBBY</a></div></div>
+  <div class="overlay" id="resultOverlay">
+    <div class="handoff-card result-card"><small id="resultKicker">AUCTION COMPLETE</small>
+      <img class="result-portrait" id="resultPortrait" src="images/fallback.svg" alt="">
+      <h2 id="resultTitle">HULK ACQUIRED</h2>
+      <p id="resultText"></p><button id="resultContinue">DRAW NEXT CHARACTER</button>
+      <button class="text-button" id="viewBoard" type="button">VIEW BOARD</button>
+    </div>
+  </div>
+  <div class="overlay" id="gameOverOverlay">
+    <div class="handoff-card result-card"><small>FINAL RESULTS</small>
+      <div class="result-icon">🏆</div>
+      <h2 id="winnerTitle">VICTORY</h2>
+      <p id="winnerText"></p>
+      <div class="final-scores" id="finalScores"></div><button id="playAgain">PLAY AGAIN</button><a class="back-link"
+        href="index.html">RETURN TO LOBBY</a>
+    </div>
+  </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="characters.js"></script>
+  <script src="sound.js"></script>
   <script src="auction.js"></script>
 </body>
+
 </html>
