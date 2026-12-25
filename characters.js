@@ -14,14 +14,21 @@ window.MarvelData = (() => {
        "https://.../photo.jpg"  a web link to the picture
      Each name must be different. Save, then refresh the game.
      ===================================================================== */
+
   const LIST = [
+    // ===== ORIGINAL AVENGERS =====
     {
       name: "HULK",
       power: 96,
       universe: "AVENGERS · EARTH-616",
       img: "hulk.jpg",
     },
-    { name: "THOR", power: 95, universe: "ASGARD · AVENGERS", img: "thor.jpg" },
+    {
+      name: "THOR",
+      power: 95,
+      universe: "ASGARD · AVENGERS",
+      img: "thor.jpg",
+    },
     {
       name: "IRON MAN",
       power: 88,
@@ -81,6 +88,350 @@ window.MarvelData = (() => {
       power: 89,
       universe: "AVENGERS · SYNTHETIC",
       img: "vision.jpg",
+    },
+
+    // ===== AVENGERS & MCU HEROES =====
+    {
+      name: "WAR MACHINE",
+      power: 84,
+      universe: "AVENGERS · MCU",
+      img: "war-machine.jpg",
+    },
+    {
+      name: "WINTER SOLDIER",
+      power: 86,
+      universe: "AVENGERS · MCU",
+      img: "winter-soldier.jpg",
+    },
+    {
+      name: "FALCON",
+      power: 82,
+      universe: "AVENGERS · MCU",
+      img: "falcon.jpg",
+    },
+    {
+      name: "QUICKSILVER",
+      power: 85,
+      universe: "AVENGERS · MCU",
+      img: "quicksilver.jpg",
+    },
+    {
+      name: "SHURI",
+      power: 84,
+      universe: "WAKANDA · MCU",
+      img: "shuri.jpg",
+    },
+    {
+      name: "WASP",
+      power: 84,
+      universe: "AVENGERS · MCU",
+      img: "wasp.jpg",
+    },
+    {
+      name: "CAPTAIN AMERICA (SAM WILSON)",
+      power: 86,
+      universe: "AVENGERS · MCU",
+      img: "captain-america-sam.jpg",
+    },
+    {
+      name: "SENTRY",
+      power: 98,
+      universe: "MARVEL · MCU",
+      img: "sentry.jpg",
+    },
+
+    // ===== GUARDIANS OF THE GALAXY =====
+    {
+      name: "STAR-LORD",
+      power: 82,
+      universe: "GUARDIANS OF THE GALAXY",
+      img: "star-lord.jpg",
+    },
+    {
+      name: "GAMORA",
+      power: 89,
+      universe: "GUARDIANS OF THE GALAXY",
+      img: "gamora.jpg",
+    },
+    {
+      name: "DRAX",
+      power: 80,
+      universe: "GUARDIANS OF THE GALAXY",
+      img: "drax.jpg",
+    },
+    {
+      name: "ROCKET RACCOON",
+      power: 91,
+      universe: "GUARDIANS OF THE GALAXY",
+      img: "rocket-raccoon.jpg",
+    },
+    {
+      name: "GROOT",
+      power: 88,
+      universe: "GUARDIANS OF THE GALAXY",
+      img: "groot.jpg",
+    },
+    {
+      name: "NEBULA",
+      power: 88,
+      universe: "GUARDIANS OF THE GALAXY",
+      img: "nebula.jpg",
+    },
+    {
+      name: "MANTIS",
+      power: 78,
+      universe: "GUARDIANS OF THE GALAXY",
+      img: "mantis.jpg",
+    },
+    {
+      name: "YONDU",
+      power: 85,
+      universe: "GUARDIANS OF THE GALAXY",
+      img: "yondu.jpg",
+    },
+    {
+      name: "ADAM WARLOCK",
+      power: 94,
+      universe: "GUARDIANS OF THE GALAXY",
+      img: "adam-warlock.jpg",
+    },
+
+    // ===== COSMIC & MULTIVERSE HEROES =====
+    {
+      name: "CAPTAIN MARVEL",
+      power: 98,
+      universe: "COSMIC · MCU",
+      img: "captain-marvel.jpg",
+    },
+    {
+      name: "MS. MARVEL",
+      power: 83,
+      universe: "COSMIC · MCU",
+      img: "ms-marvel.jpg",
+    },
+    {
+      name: "SHANG-CHI",
+      power: 87,
+      universe: "COSMIC · MCU",
+      img: "shang-chi.jpg",
+    },
+    {
+      name: "MOON KNIGHT",
+      power: 84,
+      universe: "COSMIC · MCU",
+      img: "moon-knight.jpg",
+    },
+    {
+      name: "LOKI",
+      power: 93,
+      universe: "ASGARD · MULTIVERSE",
+      img: "loki.jpg",
+    },
+    {
+      name: "VALKYRIE",
+      power: 86,
+      universe: "ASGARD · MCU",
+      img: "valkyrie.jpg",
+    },
+    {
+      name: "NAMOR",
+      power: 89,
+      universe: "ATLANTIS · MCU",
+      img: "namor.jpg",
+    },
+
+    // ===== FANTASTIC FOUR & X-MEN =====
+    {
+      name: "MISTER FANTASTIC",
+      power: 85,
+      universe: "FANTASTIC FOUR",
+      img: "mister-fantastic.jpg",
+    },
+    {
+      name: "INVISIBLE WOMAN",
+      power: 90,
+      universe: "FANTASTIC FOUR",
+      img: "invisible-woman.jpg",
+    },
+    {
+      name: "HUMAN TORCH",
+      power: 87,
+      universe: "FANTASTIC FOUR",
+      img: "human-torch.jpg",
+    },
+    {
+      name: "WOLVERINE",
+      power: 94,
+      universe: "X-MEN · MUTANTS",
+      img: "wolverine.jpg",
+    },
+    {
+      name: "DEADPOOL",
+      power: 89,
+      universe: "X-MEN · MUTANTS",
+      img: "deadpool.jpg",
+    },
+    {
+      name: "MAGNETO",
+      power: 97,
+      universe: "X-MEN · MUTANTS",
+      img: "magneto.jpg",
+    },
+    {
+      name: "PROFESSOR X",
+      power: 91,
+      universe: "X-MEN · MUTANTS",
+      img: "professor-x.jpg",
+    },
+    {
+      name: "STORM",
+      power: 93,
+      universe: "X-MEN · MUTANTS",
+      img: "storm.jpg",
+    },
+    {
+      name: "MYSTIQUE",
+      power: 85,
+      universe: "X-MEN · MUTANTS",
+      img: "mystique.jpg",
+    },
+
+    // ===== SPIDER-VERSE & STREET-LEVEL HEROES =====
+    {
+      name: "MILES MORALES",
+      power: 88,
+      universe: "SPIDER-VERSE",
+      img: "miles-morales.jpg",
+    },
+    {
+      name: "SPIDER-GWEN",
+      power: 89,
+      universe: "SPIDER-VERSE",
+      img: "spider-gwen.jpg",
+    },
+    {
+      name: "SPIDER-MAN 2099",
+      power: 91,
+      universe: "SPIDER-VERSE",
+      img: "spider-man-2099.jpg",
+    },
+    {
+      name: "DAREDEVIL",
+      power: 83,
+      universe: "MARVEL · STREET LEVEL",
+      img: "daredevil.jpg",
+    },
+    {
+      name: "PUNISHER",
+      power: 80,
+      universe: "MARVEL · STREET LEVEL",
+      img: "punisher.jpg",
+    },
+    {
+      name: "GHOST RIDER",
+      power: 95,
+      universe: "MARVEL · SUPERNATURAL",
+      img: "ghost-rider.jpg",
+    },
+    {
+      name: "BLADE",
+      power: 88,
+      universe: "MARVEL · SUPERNATURAL",
+      img: "blade.jpg",
+    },
+
+    // ===== MARVEL MOVIE VILLAINS — COSMIC & WORLD-ENDING =====
+    {
+      name: "THANOS",
+      power: 100,
+      universe: "MARVEL · COSMIC VILLAIN",
+      img: "thanos.jpg",
+    },
+    {
+      name: "KANG THE CONQUEROR",
+      power: 98,
+      universe: "MARVEL · MULTIVERSE VILLAIN",
+      img: "kang.jpg",
+    },
+    {
+      name: "DORMAMMU",
+      power: 100,
+      universe: "DARK DIMENSION",
+      img: "dormammu.jpg",
+    },
+    {
+      name: "HELA",
+      power: 96,
+      universe: "ASGARD · VILLAIN",
+      img: "hela.jpg",
+    },
+    {
+      name: "EGO",
+      power: 96,
+      universe: "CELESTIAL · COSMIC VILLAIN",
+      img: "ego.jpg",
+    },
+    {
+      name: "RONAN THE ACCUSER",
+      power: 90,
+      universe: "KREE EMPIRE · VILLAIN",
+      img: "ronan.jpg",
+    },
+
+    // ===== MARVEL MOVIE VILLAINS — EARTH & TECHNOLOGY =====
+    {
+      name: "ULTRON",
+      power: 96,
+      universe: "AVENGERS · TECHNOLOGY VILLAIN",
+      img: "ultron.jpg",
+    },
+    {
+      name: "GREEN GOBLIN",
+      power: 90,
+      universe: "SPIDER-MAN · VILLAIN",
+      img: "green-goblin.jpg",
+    },
+    {
+      name: "DOCTOR OCTOPUS",
+      power: 87,
+      universe: "SPIDER-MAN · VILLAIN",
+      img: "doctor-octopus.jpg",
+    },
+    {
+      name: "MYSTERIO",
+      power: 85,
+      universe: "SPIDER-MAN · VILLAIN",
+      img: "mysterio.jpg",
+    },
+    {
+      name: "VULTURE",
+      power: 82,
+      universe: "SPIDER-MAN · VILLAIN",
+      img: "vulture.jpg",
+    },
+    {
+      name: "ELECTRO",
+      power: 88,
+      universe: "SPIDER-MAN · VILLAIN",
+      img: "electro.jpg",
+    },
+    {
+      name: "SANDMAN",
+      power: 86,
+      universe: "SPIDER-MAN · VILLAIN",
+      img: "sandman.jpg",
+    },
+    {
+      name: "THE LIZARD",
+      power: 84,
+      universe: "SPIDER-MAN · VILLAIN",
+      img: "the-lizard.jpg",
+    },
+    {
+      name: "DOCTOR DOOM",
+      power: 99,
+      universe: "LATVERIA · VILLAIN",
+      img: "doctor-doom.jpg",
     },
   ];
 
