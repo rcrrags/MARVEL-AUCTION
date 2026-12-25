@@ -65,6 +65,8 @@
   };
   const teamPower = (player) =>
     player.team.reduce((sum, character) => sum + character.power, 0);
+  // Power stays secret until the final result is declared.
+  const shownPower = (value) => (gameFinished ? value : "??");
   const minimumNextBid = () => (currentBid === 0 ? 1 : currentBid + 1);
   const canPlayerBid = (index) => {
     const player = players[index];
@@ -81,7 +83,7 @@
       $("cash" + index).textContent = "$" + player.cash;
       $("teamCount" + index).textContent =
         `${player.team.length} / ${teamSize}`;
-      $("power" + index).textContent = teamPower(player);
+      $("power" + index).textContent = shownPower(teamPower(player));
       $("playerPanel" + index).classList.toggle(
         "active",
         !auctionResolved && active === index,
@@ -133,7 +135,7 @@
       `AUCTION ${String(auctionNo).padStart(2, "0")}`;
     $("auctionNumber").textContent = "#" + String(auctionNo).padStart(3, "0");
     $("characterName").textContent = current.name;
-    $("characterPower").textContent = current.power;
+    $("characterPower").textContent = shownPower(current.power);
     $("characterUniverse").textContent = current.universe;
     $("currentBid").textContent = "$" + currentBid;
     $("highestBidder").textContent =
@@ -221,13 +223,14 @@
     openResult(
       "CHARACTER ACQUIRED",
       current.name + " CLAIMED",
-      `${winner.name} wins ${current.name} for $${price}. ${current.power} power added to their team.`,
+      `${winner.name} wins ${current.name} for $${price}.`,
     );
   }
 
   function finishGame() {
     if (gameFinished) return;
     gameFinished = true;
+    renderAuction(); // reveals every power value
     $("resultOverlay").classList.remove("open");
     $("nextAuction").disabled = true;
     sound.play("complete");

@@ -63,6 +63,41 @@ window.GameSound = (() => {
     console.warn("Sound preference could not be read:", error);
   }
 
+  // ===== BACKGROUND MUSIC =====
+  // Put your file at this path (or change the path to match your file).
+  const MUSIC_FILE = "music/background.mp3";
+  const TIME_KEY = "marvelAuctionMusicTime";
+  const music = new Audio(MUSIC_FILE);
+  music.loop = true; // repeat forever
+  music.volume = 0.35; // 0 = silent, 1 = full
+
+  // Continue from the same spot when moving between the lobby and the auction.
+  music.addEventListener(
+    "loadedmetadata",
+    () => {
+      try {
+        const saved = Number(sessionStorage.getItem(TIME_KEY));
+        if (saved > 0 && saved < music.duration) music.currentTime = saved;
+      } catch (error) {
+        console.warn("Music position could not be read:", error);
+      }
+    },
+    { once: true },
+  );
+  window.addEventListener("pagehide", () => {
+    try {
+      sessionStorage.setItem(TIME_KEY, String(music.currentTime));
+    } catch (error) {
+      console.warn("Music position could not be saved:", error);
+    }
+  });
+
+  function startMusic() {
+    if (muted || !music.paused) return;
+    // Browsers may block this until the first click or key press.
+    music.play().catch(() => {});
+  }
+
   function getContext() {
     const Context = window.AudioContext || window.webkitAudioContext;
     if (!Context) return null;
@@ -97,8 +132,14 @@ window.GameSound = (() => {
       button.classList.toggle("is-muted", muted);
       button.setAttribute("aria-pressed", String(muted));
       button.title = muted ? "Sound off" : "Sound on";
+      button.textContent = muted ? "🔇" : "♫";
     };
     button.addEventListener("click", () => {
+      // If the browser blocked autoplay, the first press starts the music.
+      if (!muted && music.paused && !music.error) {
+        startMusic();
+        return;
+      }
       muted = !muted;
       try {
         localStorage.setItem(KEY, String(muted));
@@ -106,9 +147,11 @@ window.GameSound = (() => {
         console.warn("Sound preference could not be saved:", error);
       }
       paint();
+      if (muted) music.pause();
+      else startMusic();
       play("turn");
       if (notify)
-        notify(muted ? "Sound effects disabled." : "Sound effects enabled.");
+        notify(muted ? "Music and sound muted." : "Music and sound on.");
     });
     paint();
   }
@@ -116,6 +159,15 @@ window.GameSound = (() => {
   // Browsers only allow audio after the player has interacted with the page.
   ["pointerdown", "keydown"].forEach((type) =>
     window.addEventListener(type, () => !muted && getContext(), { once: true }),
+  );
+
+  // Try right away, and again on the first interaction if the browser blocked it.
+  startMusic();
+  ["click", "keydown"].forEach((type) =>
+    window.addEventListener(type, (event) => {
+      if (event.target.closest?.("#soundToggle")) return;
+      startMusic();
+    }),
   );
 
   return { play, bindToggle };
