@@ -16,8 +16,11 @@
 </head>
 
 <body>
-    <div class="ambient ambient-red"></div>
-    <div class="ambient ambient-gold"></div>
+    <!-- Background video: put your file at video/background.mp4 -->
+    <video class="bg-video" autoplay muted loop playsinline aria-hidden="true">
+        <source src="video/background.mp4" type="video/mp4">
+    </video>
+    <div class="bg-shade"></div>
 
     <header class="topbar">
         <!-- <a class="brand" href="#" aria-label="Marvel Auction home">
@@ -28,22 +31,21 @@
             <img src="https://www.marvel.com/assets/svg/marvel-logo.svg" height="" alt="MARVEL AUCTION"
                 loading="lazy" />
         </a>
+        <nav class="nav-links" aria-label="Lobby sections">
+            <a href="#home">Home</a><a href="#players">Players</a><a href="#rules">Rules</a>
+        </nav>
         <div class="topbar-right">
             <span class="local-badge"><i></i> LOCAL MULTIPLAYER</span>
             <button class="icon-button" id="soundToggle" aria-label="Toggle sound" title="Sound toggle">♫</button>
         </div>
     </header>
 
-    <main class="page-shell">
-        <div class="eyebrow"><span class="eyebrow-line"></span> PRE-GAME SETUP <span class="eyebrow-line"></span></div>
-        <section class="intro">
-            <p class="step-label">01 / PLAYER CONFIGURATION</p>
-            <h1>BUILD YOUR<br><span>BATTLE LINEUP.</span></h1>
-            <p class="intro-copy">Two players. One screen. A universe of heroes.<br>Set your names, get ready, and enter
-                the auction.</p>
-        </section>
-
-        <section class="setup-meta" aria-label="Game settings">
+    <main>
+        <section class="screen hero" id="home">
+            <h1>BUILD YOUR<br>BATTLE LINEUP.</h1>
+            <p class="intro-copy">Two players, one screen, a universe of heroes. Bid for your team and see whose is stronger.</p>
+            <a class="hero-button" href="#players">CHOOSE YOUR PLAYERS</a>
+            <section class="setup-meta" aria-label="Game settings">
             <div class="meta-item"><span class="meta-icon">◈</span>
                 <div><small>PLAYERS</small><strong>02</strong></div>
             </div>
@@ -57,8 +59,11 @@
                 <div><small>GAME MODE</small><strong>PASS & PLAY</strong></div>
             </div>
         </section>
+        </section>
 
-        <section class="players-grid">
+        <section class="screen" id="players">
+            <h2 class="section-title">Who is playing?</h2>
+            <section class="players-grid">
             <article class="player-card player-one" id="playerOneCard">
                 <div class="card-topline"><span class="player-number">PLAYER 01</span><span class="status-pill"
                         id="p1Status">NOT READY</span></div>
@@ -93,8 +98,7 @@
                     READY</button>
             </article>
         </section>
-
-        <section class="lobby-footer">
+            <section class="lobby-footer">
             <div class="readiness">
                 <div class="readiness-copy"><span class="pulse-dot"></span><span id="readyText">WAITING FOR
                         PLAYERS</span></div>
@@ -108,15 +112,19 @@
                 <p id="launchHint">Both players must be ready to continue.</p>
             </div>
         </section>
+        </section>
 
-        <section class="rules-strip">
+        <section class="screen screen-short" id="rules">
+            <h2 class="section-title">How to win</h2>
+            <section class="rules-strip">
             <div class="rules-heading"><span>QUICK RULES</span><i>ⓘ</i></div>
             <div class="rule"><b>01</b><span>Take turns bidding</span></div>
             <div class="rule"><b>02</b><span>Minimum bid $1</span></div>
             <div class="rule"><b>03</b><span>Collect 6 characters</span></div>
             <div class="rule"><b>04</b><span>Highest team power wins</span></div>
         </section>
-        <footer class="footer"><span>MARVEL AUCTION <i>•</i> BUILD YOUR LEGACY</span><span>MA / 001</span></footer>
+            <footer class="footer"><span>MARVEL AUCTION <i>•</i> BUILD YOUR LEGACY</span><span>MA / 001</span></footer>
+        </section>
     </main>
 
     <div class="modal-backdrop" id="confirmModal" aria-hidden="true">
