@@ -42,87 +42,113 @@
 
     <main>
         <section class="screen hero" id="home">
-            <h1>BUILD YOUR<br>BATTLE LINEUP.</h1>
-            <p class="intro-copy">Two players, one screen, a universe of heroes. Bid for your team and see whose is stronger.</p>
-            <a class="hero-button" href="#players">CHOOSE YOUR PLAYERS</a>
-            <section class="setup-meta" aria-label="Game settings">
-            <div class="meta-item"><span class="meta-icon">◈</span>
-                <div><small>PLAYERS</small><strong>02</strong></div>
+            <h1 id="heroTitle" aria-label="Build your battle lineup.">BUILD YOUR<br>BATTLE LINEUP.</h1>
+            <p class="intro-copy" id="heroCopy">Two players, one screen, a universe of heroes. Bid for your team and see
+                whose is stronger.</p>
+            <a class="hero-image-button" href="#players">
+                <img src="images/choose-players.png" alt="Choose your players">
+            </a>
+            <div class="hud">
+                <section class="setup-meta" aria-label="Game settings">
+                    <div class="meta-item"><svg class="meta-icon" viewBox="0 0 32 32" aria-hidden="true">
+                            <circle cx="16" cy="10" r="5" />
+                            <path d="M7 26c0-6 4-9 9-9s9 3 9 9z" />
+                            <circle cx="6" cy="13" r="3.5" />
+                            <path d="M0 24c0-5 3-7 7-6-2 2-3 4-3 6z" />
+                            <circle cx="26" cy="13" r="3.5" />
+                            <path d="M32 24c0-5-3-7-7-6 2 2 3 4 3 6z" />
+                        </svg>
+                        <div><small>PLAYERS</small><strong>02</strong></div>
+                    </div>
+                    <div class="meta-item"><svg class="meta-icon" viewBox="0 0 32 32" aria-hidden="true">
+                            <ellipse cx="13" cy="7" rx="9" ry="4" />
+                            <path
+                                d="M4 10c2 4 16 4 18 0v4c-2 4-16 4-18 0zM4 17c2 4 16 4 18 0v4c-2 4-16 4-18 0zM4 24c2 4 16 4 18 0v2c-2 5-16 5-18 0z" />
+                            <path d="M24 17c3 0 6-1 7-3v4c-1 2-4 3-7 3zM24 24c3 0 6-1 7-3v3c-1 3-4 4-7 4z" />
+                        </svg>
+                        <div><small>STARTING BUDGET</small><strong>$20 <em>/ player</em></strong></div>
+                    </div>
+                    <div class="meta-item"><svg class="meta-icon" viewBox="0 0 32 32" aria-hidden="true">
+                            <g fill="none" stroke="currentColor" stroke-width="2.5">
+                                <circle cx="16" cy="16" r="10" />
+                                <path d="M16 1v9M16 22v9M1 16h9M22 16h9" />
+                            </g>
+                            <circle cx="16" cy="16" r="2" />
+                        </svg>
+                        <div><small>TEAM TARGET</small><strong>06 <em>characters</em></strong></div>
+                    </div>
+                    <div class="meta-item"><svg class="meta-icon" viewBox="0 0 32 32" aria-hidden="true">
+                            <path fill-rule="evenodd"
+                                d="M9 7h14c6 0 10 14 8 18s-6 1-9-4H10c-3 5-7 8-9 4S3 7 9 7zM9 11v3H6v3h3v3h3v-3h3v-3h-3v-3zM22 11a2 2 0 1 0 .1 0zM25 15a2 2 0 1 0 .1 0z" />
+                        </svg>
+                        <div><small>GAME MODE</small><strong>PASS & PLAY</strong></div>
+                    </div>
+                </section>
             </div>
-            <div class="meta-item"><span class="meta-icon">$</span>
-                <div><small>STARTING BUDGET</small><strong>$20 <em>/ player</em></strong></div>
-            </div>
-            <div class="meta-item"><span class="meta-icon">▦</span>
-                <div><small>TEAM TARGET</small><strong>06 <em>characters</em></strong></div>
-            </div>
-            <div class="meta-item"><span class="meta-icon">⌁</span>
-                <div><small>GAME MODE</small><strong>PASS & PLAY</strong></div>
-            </div>
-        </section>
         </section>
 
         <section class="screen" id="players">
             <h2 class="section-title">Who is playing?</h2>
             <section class="players-grid">
-            <article class="player-card player-one" id="playerOneCard">
-                <div class="card-topline"><span class="player-number">PLAYER 01</span><span class="status-pill"
-                        id="p1Status">NOT READY</span></div>
-                <div class="player-avatar avatar-red"><span>01</span><i>✦</i></div>
-                <label for="playerOne">YOUR CALLSIGN</label>
-                <input id="playerOne" class="player-input" type="text" maxlength="18" placeholder="Enter player 1 name"
-                    autocomplete="off" />
-                <div class="card-divider"></div>
-                <div class="player-stats">
-                    <div><small>AVAILABLE CASH</small><strong>$20</strong></div>
-                    <div><small>TEAM SLOTS</small><strong>0 <span>/ 6</span></strong></div>
-                </div>
-                <button class="ready-button" id="p1Ready" type="button"><span class="ready-symbol">✓</span> MARK AS
-                    READY</button>
-            </article>
+                <article class="player-card player-one" id="playerOneCard">
+                    <div class="card-topline"><span class="player-number">PLAYER 01</span><span class="status-pill"
+                            id="p1Status">NOT READY</span></div>
+                    <div class="player-avatar avatar-red"><span>01</span><i>✦</i></div>
+                    <label for="playerOne">YOUR CALLSIGN</label>
+                    <input id="playerOne" class="player-input" type="text" maxlength="18"
+                        placeholder="Enter player 1 name" autocomplete="off" />
+                    <div class="card-divider"></div>
+                    <div class="player-stats">
+                        <div><small>AVAILABLE CASH</small><strong>$20</strong></div>
+                        <div><small>TEAM SLOTS</small><strong>0 <span>/ 6</span></strong></div>
+                    </div>
+                    <button class="ready-button" id="p1Ready" type="button"><span class="ready-symbol">✓</span> MARK AS
+                        READY</button>
+                </article>
 
-            <div class="versus"><span>VS</span><i></i></div>
+                <div class="versus"><span>VS</span><i></i></div>
 
-            <article class="player-card player-two" id="playerTwoCard">
-                <div class="card-topline"><span class="player-number">PLAYER 02</span><span class="status-pill"
-                        id="p2Status">NOT READY</span></div>
-                <div class="player-avatar avatar-gold"><span>02</span><i>✦</i></div>
-                <label for="playerTwo">YOUR CALLSIGN</label>
-                <input id="playerTwo" class="player-input" type="text" maxlength="18" placeholder="Enter player 2 name"
-                    autocomplete="off" />
-                <div class="card-divider"></div>
-                <div class="player-stats">
-                    <div><small>AVAILABLE CASH</small><strong>$20</strong></div>
-                    <div><small>TEAM SLOTS</small><strong>0 <span>/ 6</span></strong></div>
-                </div>
-                <button class="ready-button" id="p2Ready" type="button"><span class="ready-symbol">✓</span> MARK AS
-                    READY</button>
-            </article>
-        </section>
+                <article class="player-card player-two" id="playerTwoCard">
+                    <div class="card-topline"><span class="player-number">PLAYER 02</span><span class="status-pill"
+                            id="p2Status">NOT READY</span></div>
+                    <div class="player-avatar avatar-gold"><span>02</span><i>✦</i></div>
+                    <label for="playerTwo">YOUR CALLSIGN</label>
+                    <input id="playerTwo" class="player-input" type="text" maxlength="18"
+                        placeholder="Enter player 2 name" autocomplete="off" />
+                    <div class="card-divider"></div>
+                    <div class="player-stats">
+                        <div><small>AVAILABLE CASH</small><strong>$20</strong></div>
+                        <div><small>TEAM SLOTS</small><strong>0 <span>/ 6</span></strong></div>
+                    </div>
+                    <button class="ready-button" id="p2Ready" type="button"><span class="ready-symbol">✓</span> MARK AS
+                        READY</button>
+                </article>
+            </section>
             <section class="lobby-footer">
-            <div class="readiness">
-                <div class="readiness-copy"><span class="pulse-dot"></span><span id="readyText">WAITING FOR
-                        PLAYERS</span></div>
-                <div class="readiness-track"><span id="readinessBar"></span></div>
-                <small id="readyCount">0 OF 2 PLAYERS READY</small>
-            </div>
-            <div class="launch-area">
-                <button class="launch-button" id="startGame" type="button" disabled>
-                    <span>ENTER THE AUCTION</span><b>↗</b>
-                </button>
-                <p id="launchHint">Both players must be ready to continue.</p>
-            </div>
-        </section>
+                <div class="readiness">
+                    <div class="readiness-copy"><span class="pulse-dot"></span><span id="readyText">WAITING FOR
+                            PLAYERS</span></div>
+                    <div class="readiness-track"><span id="readinessBar"></span></div>
+                    <small id="readyCount">0 OF 2 PLAYERS READY</small>
+                </div>
+                <div class="launch-area">
+                    <button class="launch-button" id="startGame" type="button" disabled>
+                        <span>ENTER THE AUCTION</span><b>↗</b>
+                    </button>
+                    <p id="launchHint">Both players must be ready to continue.</p>
+                </div>
+            </section>
         </section>
 
         <section class="screen screen-short" id="rules">
             <h2 class="section-title">How to win</h2>
             <section class="rules-strip">
-            <div class="rules-heading"><span>QUICK RULES</span><i>ⓘ</i></div>
-            <div class="rule"><b>01</b><span>Take turns bidding</span></div>
-            <div class="rule"><b>02</b><span>Minimum bid $1</span></div>
-            <div class="rule"><b>03</b><span>Collect 6 characters</span></div>
-            <div class="rule"><b>04</b><span>Highest team power wins</span></div>
-        </section>
+                <div class="rules-heading"><span>QUICK RULES</span><i>ⓘ</i></div>
+                <div class="rule"><b>01</b><span>Take turns bidding</span></div>
+                <div class="rule"><b>02</b><span>Minimum bid $1</span></div>
+                <div class="rule"><b>03</b><span>Collect 6 characters</span></div>
+                <div class="rule"><b>04</b><span>Highest team power wins</span></div>
+            </section>
             <footer class="footer"><span>MARVEL AUCTION <i>•</i> BUILD YOUR LEGACY</span><span>MA / 001</span></footer>
         </section>
     </main>
@@ -142,6 +168,43 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="sound.js"></script>
     <script src="script.js"></script>
+    <script>
+        // Typing effect for the headline, then the text under it appears.
+        (() => {
+            const TYPING_SPEED = 90; // milliseconds per letter (bigger = slower)
+            const title = document.getElementById("heroTitle");
+            const copy = document.getElementById("heroCopy");
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+            // Every letter keeps its space while hidden, so the page does not jump.
+            const letters = [];
+            const nodes = [...title.childNodes].map((node) => {
+                if (node.nodeName === "BR") return node;
+                const line = document.createElement("span");
+                line.setAttribute("aria-hidden", "true");
+                for (const char of node.textContent) {
+                    const letter = document.createElement("span");
+                    letter.className = "letter";
+                    letter.textContent = char;
+                    letters.push(letter);
+                    line.append(letter);
+                }
+                return line;
+            });
+            title.replaceChildren(...nodes);
+            copy.classList.add("waiting");
+
+            let index = 0;
+            const type = () => {
+                letters[index - 1]?.classList.remove("cursor");
+                letters[index].classList.add("typed", "cursor");
+                index += 1;
+                if (index < letters.length) setTimeout(type, TYPING_SPEED);
+                else copy.classList.remove("waiting");
+            };
+            setTimeout(type, 400);
+        })();
+    </script>
 </body>
 
 </html>
