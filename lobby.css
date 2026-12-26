@@ -204,6 +204,28 @@ html {
     color: #fff;
 }
 
+.disclaimer {
+    max-width: 960px;
+    margin: 24px auto 0;
+    padding: 18px 20px;
+    border-left: 3px solid var(--red);
+    background: rgba(20, 20, 20, .82);
+    color: #bbb;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.disclaimer h3 {
+    margin: 0 0 8px;
+    color: #fff;
+    font: 700 14px "Barlow Condensed", sans-serif;
+    letter-spacing: 1px;
+}
+
+.disclaimer p {
+    margin: 6px 0 0;
+}
+
 .footer {
     margin: 48px auto 0;
     color: #bbb;
