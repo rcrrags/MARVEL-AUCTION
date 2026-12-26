@@ -110,32 +110,14 @@ window.MarvelData = (() => {
       img: "falcon.jpg",
     },
     {
-      name: "QUICKSILVER",
-      power: 85,
-      universe: "AVENGERS · MCU",
-      img: "quicksilver.jpg",
-    },
-    {
       name: "SHURI",
       power: 84,
       universe: "WAKANDA · MCU",
       img: "shuri.jpg",
     },
     {
-      name: "WASP",
-      power: 84,
-      universe: "AVENGERS · MCU",
-      img: "wasp.jpg",
-    },
-    {
-      name: "CAPTAIN AMERICA (SAM WILSON)",
-      power: 86,
-      universe: "AVENGERS · MCU",
-      img: "captain-america-sam.jpg",
-    },
-    {
       name: "SENTRY",
-      power: 98,
+      power: 88,
       universe: "MARVEL · MCU",
       img: "sentry.jpg",
     },
@@ -177,24 +159,6 @@ window.MarvelData = (() => {
       universe: "GUARDIANS OF THE GALAXY",
       img: "nebula.jpg",
     },
-    {
-      name: "MANTIS",
-      power: 78,
-      universe: "GUARDIANS OF THE GALAXY",
-      img: "mantis.jpg",
-    },
-    {
-      name: "YONDU",
-      power: 85,
-      universe: "GUARDIANS OF THE GALAXY",
-      img: "yondu.jpg",
-    },
-    {
-      name: "ADAM WARLOCK",
-      power: 94,
-      universe: "GUARDIANS OF THE GALAXY",
-      img: "adam-warlock.jpg",
-    },
 
     // ===== COSMIC & MULTIVERSE HEROES =====
     {
@@ -202,12 +166,6 @@ window.MarvelData = (() => {
       power: 98,
       universe: "COSMIC · MCU",
       img: "captain-marvel.jpg",
-    },
-    {
-      name: "MS. MARVEL",
-      power: 83,
-      universe: "COSMIC · MCU",
-      img: "ms-marvel.jpg",
     },
     {
       name: "SHANG-CHI",
@@ -260,6 +218,12 @@ window.MarvelData = (() => {
       img: "human-torch.jpg",
     },
     {
+      name: "Ben Grimm",
+      power: 60,
+      universe: "AVENGERS · MCU",
+      img: "ben-grimm.jpg",
+    },
+    {
       name: "WOLVERINE",
       power: 94,
       universe: "X-MEN · MUTANTS",
@@ -283,38 +247,8 @@ window.MarvelData = (() => {
       universe: "X-MEN · MUTANTS",
       img: "professor-x.jpg",
     },
-    {
-      name: "STORM",
-      power: 93,
-      universe: "X-MEN · MUTANTS",
-      img: "storm.jpg",
-    },
-    {
-      name: "MYSTIQUE",
-      power: 85,
-      universe: "X-MEN · MUTANTS",
-      img: "mystique.jpg",
-    },
 
     // ===== SPIDER-VERSE & STREET-LEVEL HEROES =====
-    {
-      name: "MILES MORALES",
-      power: 88,
-      universe: "SPIDER-VERSE",
-      img: "miles-morales.jpg",
-    },
-    {
-      name: "SPIDER-GWEN",
-      power: 89,
-      universe: "SPIDER-VERSE",
-      img: "spider-gwen.jpg",
-    },
-    {
-      name: "SPIDER-MAN 2099",
-      power: 91,
-      universe: "SPIDER-VERSE",
-      img: "spider-man-2099.jpg",
-    },
     {
       name: "DAREDEVIL",
       power: 83,
@@ -333,12 +267,6 @@ window.MarvelData = (() => {
       universe: "MARVEL · SUPERNATURAL",
       img: "ghost-rider.jpg",
     },
-    {
-      name: "BLADE",
-      power: 88,
-      universe: "MARVEL · SUPERNATURAL",
-      img: "blade.jpg",
-    },
 
     // ===== MARVEL MOVIE VILLAINS — COSMIC & WORLD-ENDING =====
     {
@@ -354,28 +282,10 @@ window.MarvelData = (() => {
       img: "kang.jpg",
     },
     {
-      name: "DORMAMMU",
-      power: 100,
-      universe: "DARK DIMENSION",
-      img: "dormammu.jpg",
-    },
-    {
       name: "HELA",
       power: 96,
       universe: "ASGARD · VILLAIN",
       img: "hela.jpg",
-    },
-    {
-      name: "EGO",
-      power: 96,
-      universe: "CELESTIAL · COSMIC VILLAIN",
-      img: "ego.jpg",
-    },
-    {
-      name: "RONAN THE ACCUSER",
-      power: 90,
-      universe: "KREE EMPIRE · VILLAIN",
-      img: "ronan.jpg",
     },
 
     // ===== MARVEL MOVIE VILLAINS — EARTH & TECHNOLOGY =====
@@ -386,46 +296,10 @@ window.MarvelData = (() => {
       img: "ultron.jpg",
     },
     {
-      name: "GREEN GOBLIN",
-      power: 90,
-      universe: "SPIDER-MAN · VILLAIN",
-      img: "green-goblin.jpg",
-    },
-    {
-      name: "DOCTOR OCTOPUS",
-      power: 87,
-      universe: "SPIDER-MAN · VILLAIN",
-      img: "doctor-octopus.jpg",
-    },
-    {
       name: "MYSTERIO",
       power: 85,
       universe: "SPIDER-MAN · VILLAIN",
       img: "mysterio.jpg",
-    },
-    {
-      name: "VULTURE",
-      power: 82,
-      universe: "SPIDER-MAN · VILLAIN",
-      img: "vulture.jpg",
-    },
-    {
-      name: "ELECTRO",
-      power: 88,
-      universe: "SPIDER-MAN · VILLAIN",
-      img: "electro.jpg",
-    },
-    {
-      name: "SANDMAN",
-      power: 86,
-      universe: "SPIDER-MAN · VILLAIN",
-      img: "sandman.jpg",
-    },
-    {
-      name: "THE LIZARD",
-      power: 84,
-      universe: "SPIDER-MAN · VILLAIN",
-      img: "the-lizard.jpg",
     },
     {
       name: "DOCTOR DOOM",
