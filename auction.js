@@ -236,17 +236,43 @@
     $("winnerText").textContent =
       "The auction is over. Final team power determines the winner; remaining budget does not break a tie.";
     $("finalScores").replaceChildren(
-      ...players.map((player) => {
-        const box = document.createElement("div");
+      ...players.map((player, index) => {
+        const box = document.createElement("article");
+        box.className = "final-player-card";
+        box.dataset.winner =
+          scoreOne === scoreTwo
+            ? "draw"
+            : (index === 0 ? scoreOne > scoreTwo : scoreTwo > scoreOne)
+              ? "true"
+              : "false";
         const name = document.createElement("small");
         name.textContent = `${player.name} · ${player.team.length}/${teamSize} CHARACTERS`;
         const power = document.createElement("b");
         power.textContent = `${teamPower(player)} POWER`;
         const cash = document.createElement("small");
-        cash.textContent = `$${player.cash} REMAINING`;
-        const team = document.createElement("span");
-        team.className = "final-team";
-        team.append(...player.team.map((c) => portrait(c, "final-portrait")));
+        const spent = startingBudget - player.cash;
+        cash.textContent = `$${spent} SPENT · $${player.cash} REMAINING`;
+        const team = document.createElement("div");
+        team.className = "final-character-grid";
+        team.append(
+          ...player.team.map((character) => {
+            const card = document.createElement("div");
+            card.className = "final-character";
+            const image = portrait(character, "final-portrait");
+            image.alt = character.name;
+            const details = document.createElement("span");
+            details.className = "final-character-details";
+            const characterName = document.createElement("b");
+            characterName.textContent = character.name;
+            const characterPower = document.createElement("small");
+            characterPower.textContent = `${character.power} POWER`;
+            const characterPrice = document.createElement("small");
+            characterPrice.textContent = `$${character.price} SPENT`;
+            details.append(characterName, characterPower, characterPrice);
+            card.append(image, details);
+            return card;
+          }),
+        );
         box.append(name, power, cash, team);
         return box;
       }),
