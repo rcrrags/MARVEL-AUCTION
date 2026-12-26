@@ -1,0 +1,26 @@
+Version 2, 
+
+I'd make the bidding more strategic before adding more features. Right now power values stay hidden and every point of power counts the same, so there isn't much to weigh when you bid.
+
+Build first
+
+Show information on the card. Show each character's power, or a vague hint such as an S, A or B tier, so players have a reason to fight over someone.
+Team synergy bonuses. For example, +30 for three Guardians or +20 for three Spider-Verse characters. A weaker character can then be worth a high bid, and you can block your opponent.
+Save the game in progress. A refresh currently wipes the whole match.
+A better ending. Reveal both teams character by character, add up the power live, then announce the winner.
+
+Next
+
+Game settings in the lobby: budget ($20, $50 or $100), team size and character pool (heroes only, villains, X-Men and so on).
+One-time power cards: "Peek" at the next character, "Steal" at double price, or "Freeze" to make your opponent skip a turn.
+Solo mode against a computer bidder with a cautious or aggressive style.
+
+Later
+
+Online multiplayer with a room code, using Firebase or Supabase. It's the biggest upgrade but also the most work, because the server would have to hold the game state and check every bid.
+
+UX polish for your portfolio: design the phone layout so bid and pass sit within thumb reach, show a clear "pass the phone to Ravi" cue without bringing back blocking popups, and add a short first-time tutorial.
+
+If you plan to publish it publicly, note that it uses Marvel's name, characters and logo. Label it clearly as an unofficial fan project, or create your own heroes and brand, which would also show off your brand design work.
+
+My pick for a first release is items 1 to 3. I can build those on your current code if you like.
