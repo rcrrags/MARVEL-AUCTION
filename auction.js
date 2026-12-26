@@ -65,8 +65,6 @@
   };
   const teamPower = (player) =>
     player.team.reduce((sum, character) => sum + character.power, 0);
-  // Power stays secret until the final result is declared.
-  const shownPower = (value) => (gameFinished ? value : "??");
   const minimumNextBid = () => (currentBid === 0 ? 1 : currentBid + 1);
   const canPlayerBid = (index) => {
     const player = players[index];
@@ -83,7 +81,6 @@
       $("cash" + index).textContent = "$" + player.cash;
       $("teamCount" + index).textContent =
         `${player.team.length} / ${teamSize}`;
-      $("power" + index).textContent = shownPower(teamPower(player));
       $("playerPanel" + index).classList.toggle(
         "active",
         !auctionResolved && active === index,
@@ -116,9 +113,6 @@
         }),
       );
     });
-    const count = players[0].team.length + players[1].team.length;
-    $("collectionProgress").textContent = `${count} / ${teamSize * 2}`;
-    $("collectionBar").style.width = `${(count / (teamSize * 2)) * 100}%`;
   }
 
   function log(message) {
@@ -131,11 +125,8 @@
 
   function renderAuction() {
     if (!current) return;
-    $("roundLabel").textContent =
-      `AUCTION ${String(auctionNo).padStart(2, "0")}`;
     $("auctionNumber").textContent = "#" + String(auctionNo).padStart(3, "0");
     $("characterName").textContent = current.name;
-    $("characterPower").textContent = shownPower(current.power);
     $("characterUniverse").textContent = current.universe;
     $("currentBid").textContent = "$" + currentBid;
     $("highestBidder").textContent =
@@ -387,14 +378,6 @@
   onClick("resultContinue", advance);
   onClick("playAgain", resetGame);
   onClick("viewBoard", () => $("resultOverlay").classList.remove("open"));
-  onClick("exitGame", () => {
-    if (
-      window.confirm(
-        "Exit this game and return to the lobby? Current progress will be lost.",
-      )
-    )
-      window.location.href = "index.html";
-  });
   sound.bindToggle($("soundToggle"), toast);
 
   renderPlayers();
