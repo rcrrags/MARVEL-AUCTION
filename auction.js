@@ -53,6 +53,7 @@
   let auctionResolved = false;
   let gameFinished = false;
   let toastTimer;
+  let resultTimer;
 
   const toast = (message) => {
     $("toast").textContent = message;
@@ -81,9 +82,11 @@
       $("cash" + index).textContent = "$" + player.cash;
       $("teamCount" + index).textContent =
         `${player.team.length} / ${teamSize}`;
+      const isActive = !auctionResolved && active === index;
+      $("playerPanel" + index).classList.toggle("active", isActive);
       $("playerPanel" + index).classList.toggle(
-        "active",
-        !auctionResolved && active === index,
+        "inactive",
+        !auctionResolved && !isActive,
       );
       $("turnChip" + index).textContent = player.passed
         ? "PASSED"
@@ -94,7 +97,7 @@
             : "WAITING";
       $("turnChip" + index).classList.toggle(
         "active",
-        !auctionResolved && active === index,
+        isActive,
       );
       $("teamSlots" + index).replaceChildren(
         ...Array.from({ length: teamSize }, (_, slot) => {
@@ -193,8 +196,9 @@
     openResult(
       "NO BIDS PLACED",
       "CHARACTER SKIPPED",
-      `Neither player purchased ${current.name}. It will not be added to either team.`,
+      `Neither player purchased ${current.name}. It will not be added to either team. The next character will be drawn automatically in 2 seconds.`,
     );
+    resultTimer = window.setTimeout(advance, 2000);
   }
 
   function resolveAuction() {
@@ -214,8 +218,9 @@
     openResult(
       "CHARACTER ACQUIRED",
       current.name + " CLAIMED",
-      `${winner.name} wins ${current.name} for $${price}.`,
+      `${winner.name} wins ${current.name} for $${price}. The auction will continue automatically in 2 seconds.`,
     );
+    resultTimer = window.setTimeout(advance, 2000);
   }
 
   function finishGame() {
@@ -380,6 +385,8 @@
 
   function advance() {
     if (!auctionResolved) return;
+    window.clearTimeout(resultTimer);
+    resultTimer = undefined;
     $("resultOverlay").classList.remove("open");
     if (shouldFinish()) finishGame();
     else revealCharacter();
@@ -403,7 +410,11 @@
   onClick("nextAuction", advance);
   onClick("resultContinue", advance);
   onClick("playAgain", resetGame);
-  onClick("viewBoard", () => $("resultOverlay").classList.remove("open"));
+  onClick("viewBoard", () => {
+    window.clearTimeout(resultTimer);
+    resultTimer = undefined;
+    $("resultOverlay").classList.remove("open");
+  });
   sound.bindToggle($("soundToggle"), toast);
 
   renderPlayers();

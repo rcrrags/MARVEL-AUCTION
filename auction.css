@@ -994,6 +994,14 @@ body:after {
   gap: 18px;
 }
 
+#playerPanel0 {
+  --player-accent: 236, 29, 36;
+}
+
+#playerPanel1 {
+  --player-accent: 217, 173, 87;
+}
+
 .arena-player {
   isolation: isolate;
   min-height: clamp(470px, 57vh, 600px);
@@ -1002,7 +1010,12 @@ body:after {
   border-radius: 9px;
   background: linear-gradient(155deg, rgba(23, 23, 28, .98), rgba(7, 8, 11, .98) 72%);
   overflow: hidden;
-  transition: border-color .3s, box-shadow .3s, transform .3s;
+  transition: opacity .3s, filter .3s, border-color .3s, box-shadow .3s, transform .3s;
+}
+
+.arena-player.inactive {
+  opacity: .56;
+  filter: saturate(.6);
 }
 
 .arena-player:after {
@@ -1015,15 +1028,14 @@ body:after {
   background:
     linear-gradient(175deg, transparent 48%, rgba(255, 255, 255, .16) 49%, transparent 50%),
     repeating-linear-gradient(172deg, transparent 0 18px, rgba(255, 255, 255, .05) 19px, transparent 20px 34px),
-    radial-gradient(ellipse at 50% 110%, rgba(236, 29, 36, .52), transparent 65%);
+    radial-gradient(ellipse at 50% 110%, rgba(var(--player-accent), .52), transparent 65%);
   transform: perspective(160px) rotateX(10deg);
   transform-origin: bottom;
 }
 
-.arena-player.active,
-.player-gold.active {
-  border-color: rgba(255, 39, 49, .85);
-  box-shadow: 0 0 28px rgba(236, 29, 36, .13), inset 0 0 25px rgba(236, 29, 36, .035);
+.arena-player.active {
+  border-color: rgba(var(--player-accent), .9);
+  box-shadow: 0 0 28px rgba(var(--player-accent), .2), inset 0 0 25px rgba(var(--player-accent), .05);
 }
 
 .arena-player.active:before {
@@ -1031,8 +1043,8 @@ body:after {
   position: absolute;
   inset: 0 auto 0 0;
   width: 2px;
-  background: linear-gradient(transparent, var(--red), transparent);
-  box-shadow: 0 0 13px var(--red);
+  background: linear-gradient(transparent, rgba(var(--player-accent), 1), transparent);
+  box-shadow: 0 0 13px rgba(var(--player-accent), 1);
   animation: edgeGlow 2.4s ease-in-out infinite;
 }
 
@@ -1060,11 +1072,26 @@ body:after {
   font-size: 9px;
 }
 
-.turn-chip.active,
-.player-gold .turn-chip.active {
+.turn-chip.active {
   color: #fff;
   background: rgba(236, 29, 36, .18);
   border-color: rgba(236, 29, 36, .58);
+}
+
+#playerPanel0 .turn-chip.active {
+  color: #fff;
+  background: rgba(236, 29, 36, .2);
+  border-color: rgba(236, 29, 36, .75);
+}
+
+#playerPanel1 .turn-chip.active {
+  color: #171717;
+  background: rgba(217, 173, 87, .95);
+  border-color: rgba(217, 173, 87, 1);
+}
+
+.arena-player .player-tag {
+  color: rgba(var(--player-accent), 1);
 }
 
 .cash-line {
@@ -1220,9 +1247,9 @@ body:after {
 }
 
 .turn-banner.gold {
-  color: #fff;
-  background: rgba(236, 29, 36, .1);
-  border-color: rgba(236, 29, 36, .3);
+  color: var(--gold);
+  background: rgba(217, 173, 87, .12);
+  border-color: rgba(217, 173, 87, .45);
 }
 
 .action-panel {
